@@ -43,7 +43,11 @@ GaNRAC のプロンプトでは行編集が行える。
 より詳細な説明は、[chzyer/readline](https://github.com/chzyer/readline/blob/master/doc/shortcut.md)を参照されたい。
 
 
-## 文
+
+
+## 文法
+
+## 字句
 
 セミコロンとコロン
 コメント
@@ -100,4 +104,14 @@ GaNRAC のプロンプトでは行編集が行える。
 
 » F = (((x^2)+y >= 0) && (z * (y^2)*3 + 5 != 0)) ||  (x+3 < 0)
 ```
+
+## 論理式
+
+- `ex([x, y], fml)`
+- `all([x, y], fml)`
+- `not(fml)`
+- `impl(fml1, fml2)`
+- `equiv(fml1, fml2)`
+
+
 
