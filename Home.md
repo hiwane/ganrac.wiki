@@ -249,6 +249,8 @@ ex([w], x*w^2+y*w+z==0)
 » print(F, "tex");   # TeX形式で出力
 \exists w x w^2+y w+z = 0
 » print(F, "qepcad");   # QEPCAD形式で出力
+(x,y,z,w)
+3
 (E w) [ x w^2+y w+z = 0 ].
 » print(F, "src");   # ソース
 NewQuantifier(false, []Level{3}, NewAtom(NewPolyCoef(3, NewPolyCoef(2, 0, 1), NewPolyCoef(1, 0, 1), NewPolyCoef(0, 0, 1)), EQ))
