@@ -95,9 +95,9 @@ string = `"` { any } `"`
 | :--: | :-- | :--
 | 文字列 | `"[^"]*"` |  `"文字列"`
 | リスト | `\[
-- `[1, 2, "a", x]`: リスト
-- `{"a": 1, "b": 2}: 辞書
-- `1235`: 数
+- `[1, 2, "a", x]`: リスト. インデックスは 0 から始まる
+- `{"a": 1, "b": 2}: 辞書。キーには文字列のみ指定可能。関数のオプションで使用する
+- `1235`: 整数
 - `xAA123`: 変数、英子文字で始まる英数字
 - `@@`, `@1`, `@2`, ...: 履歴
 
@@ -114,11 +114,11 @@ string = `"` { any } `"`
 ```ganrac
 » vars();  # デフォルトの値
 [x, y, z, w, a, b, c, d, e, f, g, h]
-» x;
+» x;     # x は $0 の別名である
 x
-» $0;
+» $0;    # $0 は x と別名がついている
 x
-» u;
+» u;     # u は未定義である
 error: undefined variable `u`.
 » F = ex([x], a*x^2+b*x+c == 0 && a != 0):
 » vars(a,b,c,d,x,y,z):  # 名前を付けなおす
@@ -204,8 +204,11 @@ QE/CAD の例
 
 ```ganrac
 » example():  # 一覧表示
-» example("adam1");  # [入力, 出力, 出典]
+» F = example("adam1");  # [入力, 出力, 出典]
 [all([....), true, "Adam W. S...."]
+» G = qe(F[0]):
+» qe(equiv(F[1], G));
+true
 ```
 
 ### time()
@@ -219,7 +222,7 @@ time: 0.278 sec
 ```
 ### qe()
 
-QE の実行
+QE の実行. 第１引数に一階述語論理式を与える。第２引数に辞書形式で使用する/しないアルゴリズムを指定できる。
 
 ```ganrac
 » qe(ex([x], x^2+b*x+c == 0));
@@ -231,6 +234,8 @@ c<=0 || 4*c-b^2<=0
 ```
 
 ### cad()
+
+CADの実行. 変数順序が適切（自由変数→一番外側の限量子→・・・・→一番内側の限量子）に設定されていなければならない点に注意する。
 
 ### print()
 
@@ -244,9 +249,11 @@ ex([w], x*w^2+y*w+z==0)
 » print(F, "tex");   # TeX形式で出力
 \exists w x w^2+y w+z = 0
 » print(F, "qepcad");   # QEPCAD形式で出力
-\exists w x w^2+y w+z = 0
+(E w) [ x w^2+y w+z = 0 ].
 » print(F, "src");   # ソース
+NewQuantifier(false, []Level{3}, NewAtom(NewPolyCoef(3, NewPolyCoef(2, 0, 1), NewPolyCoef(1, 0, 1), NewPolyCoef(0, 0, 1)), EQ))
 » print(F, "dump");   # デバッグ用
+(ex [3], (atom 1 ((poly 3 3 ((poly 2 2 (0 1 )) (poly 1 2 (0 1 )) (poly 0 2 (0 1 )) ))) ==))
 ```
 
 ### vars()
