@@ -4,6 +4,7 @@ Welcome to the ganrac wiki!
 ## インストール方法
 
 GaNRAC は単一のバイナリファイルからなるが、数式処理演算を外部に投げるため、それらのインストールが必要となる。
+なお、ox-asir は OpenXM プロトコルで通信しているため、asir と同様の I/F を用意できれば asir 以外の数式処理ソフトとも連携可能である。
 
 https://github.com/hiwane/ganrac/releases
 
@@ -21,10 +22,10 @@ https://github.com/hiwane/ganrac/releases
 -cad-verbose level                     
 
 # 以下, ox 用
-- ox
--data
--control
--ox-verbose
+-ox
+-data                データポート
+-control             コントロールポート
+-ox-verbose          デバッグ用
 ```
 
 
@@ -38,7 +39,6 @@ GaNRAC のプロンプトでは行編集が行える。
 | `Ctrl-E` | カーソルを行の最後に移動する |
 | `Ctrl-D` | 現在の文字を削除する |
 | `Ctrl-P` | 直前のコマンドを表示する |
-
 
 より詳細な説明は、[chzyer/readline](https://github.com/chzyer/readline/blob/master/doc/shortcut.md)を参照されたい。
 
@@ -233,6 +233,8 @@ c<=0 || 4*c-b^2<=0
 ### cad()
 
 ### print()
+
+第1引数の情報を第2引数以降の指示に従い表示する.
 
 ```ganrac
 » F = example("quad")[0];
