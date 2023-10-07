@@ -8,6 +8,36 @@ GaNRAC は単一のバイナリファイルからなるが、数式処理演算�
 
 https://github.com/hiwane/ganrac/releases
 
+### SageMath 版バイナリの場合
+
+事前に SageMath をインストールする。
+`ganrac-linux-amd64-sage.tar.gz` をダウンロードし、任意の場所に伸長する。
+`ganrac-sage` 起動すれば良い。
+
+revision は git の revision を表す.
+
+```
+> ldd ./ganrac-sage 
+        linux-vdso.so.1 (0x00007ffcb78f0000)
+        libpython3.10.so.1.0 => /lib/x86_64-linux-gnu/libpython3.10.so.1.0 (0x00007f5582200000)
+        libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f5581e00000)
+        libexpat.so.1 => /lib/x86_64-linux-gnu/libexpat.so.1 (0x00007f55821cf000)
+        libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007f55821b3000)
+        libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f55820cc000)
+        /lib64/ld-linux-x86-64.so.2 (0x00007f5582805000)
+> ./ganrac-sage
+GaNRAC [cas=SageMath, revision=3abbf53d0949def821ee4ad4ae22eeaa64fc2f45] see help();
+START!!!!
+»  
+```
+
+ただし、SageMath 版はコンパイル時にリンクした python のバージョン (v0.0.4 は python3.10) に依存するため、異なるバージョンの python を使用している場合にはエラーとなり起動しないと想像。その場合はソースからコンパイルする必要がある。
+
+### OpenXM 版バイナリの場合
+
+バイナリを落としてきて、任意の場所に保存し、起動する。
+
+
 
 ## コマンドライン
 
@@ -261,3 +291,35 @@ NewQuantifier(false, []Level{3}, NewAtom(NewPolyCoef(3, NewPolyCoef(2, 0, 1), Ne
 ### vars()
 
 上に書いた。
+
+## Tips
+
+### `panic` しました。
+
+バグです。再現手順を [issue](https://github.com/hiwane/ganrac/issues) に登録してください。
+
+### `cad()` が停止しないとき.
+
+```ganrac
+» verbose(2, 2):
+» cad(FOF):
+```
+
+または
+
+```ganrac
+» verbose(2, 2):
+» C = cadinit(FOF):
+» cadproj(C):
+» cadlift(C):
+» cadsfc(C):
+```
+
+として、どこで停止しているか様子をみる。
+
+`cadproj()` で停止しているなら、CAD で扱える規模ではないので、諦めるしかない。
+`cadlift()` で、
+- 持ち上げているセルの情報が流れているなら、セルの分割数が多くて終わっていないが順調に進んでいるので待つしかないでしょう。
+- どこかのセルで止まっているなら、そのセルの持ち上げで事故が起きている可能性があります。
+
+
