@@ -4,6 +4,8 @@ GaNRAC は、[Go言語](https://go.dev/)で記述されています。
 
 GaNRAC は、数式処理演算の一部を外部の数式処理システムに任せています。
 
+GaNRAC は、開発途上であるため、破壊的な仕様変更があるかもしれません。
+
 GaNRAC へのバグや要望は、[issue](https://github.com/hiwane/ganrac/issues) に報告をお願いします。
 
 ## インストール方法
@@ -83,7 +85,7 @@ START!!!!
 ```
 -color              括弧などに色をつける
 -history filename   コマンドの実行履歴をファイルに保存する
--para    num        並行処理の goroutine 数
+-conc    num        並行処理の goroutine 数 (デフォルトは 0)
 -q                  静かなモード. 起動時の出力を抑える
 -verbose level      
 -cad-verbose level                     
@@ -95,6 +97,20 @@ START!!!!
 -ox-verbose          デバッグ用
 ```
 
+`1` 以上の数を指定すると並行処理を行う. `1` を指定すると、並行処理によるオーバーヘッドが確認できる。`2` 以上を指定しましょう。
+
+```sh
+> go run cmd/ganrac-sage/sagemain.go
+GaNRAC [cas=SageMath] see help();
+» time(cad("adam3"));
+x-4>0
+» time: 13.397 sec
+
+> go run cmd/ganrac-sage/sagemain.go -conc 5                                                                                                                       
+GaNRAC [cas=SageMath] see help();
+» time(cad("adam3"));
+time: 9.971 sec
+```
 
 ### ラインエディタ
 
@@ -155,7 +171,6 @@ lower  = "a" ... "z"
 
 decimal = ("0" ... "9") { 
 string = `"` { any } `"`
-
 ```
 
 |  | EBNF | 例
