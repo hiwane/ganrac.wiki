@@ -1,20 +1,29 @@
-Welcome to the ganrac wiki!
+GaNRAC は、実閉体上の限量子消去 (Quantifier Elimination) の実装です。
 
+GaNRAC は、[Go言語](https://go.dev/)で記述されています。
+
+GaNRAC は、数式処理演算の一部を外部の数式処理システムに任せています。
+
+GaNRAC へのバグや要望は、[issue](https://github.com/hiwane/ganrac/issues) に報告をお願いします。
 
 ## インストール方法
 
 GaNRAC は単一のバイナリファイルからなるが、数式処理演算を外部に投げるため、それらのインストールが必要となる。
 なお、ox-asir は OpenXM プロトコルで通信しているため、asir と同様の I/F を用意できれば asir 以外の数式処理ソフトとも連携可能である。
 
+GaNRAC は外部数式処理システムに依存するため、その外部数式処理システムにより実行環境が制限される。
+開発者は Ubuntu/CentOS で動作確認をしている。
+Windows では、SageMath や OpenXM が動作しない（はず）だが、Windows System for Linux (WSL) を用いれば動くかもしれない。
+
 https://github.com/hiwane/ganrac/releases
 
 ### SageMath 版バイナリの場合
 
-事前に SageMath をインストールする。
-`ganrac-linux-amd64-sage.tar.gz` をダウンロードし、任意の場所に伸長する。
-`ganrac-sage` 起動すれば良い。
+1. 事前に SageMath をインストールする。
+2. `ganrac-linux-amd64-sage.tar.gz` をダウンロードし、任意の場所に伸長する。
+3. `ganrac-sage` を起動する。
 
-revision は git の revision を表す.
+起動メッセージの revision は git の revision を表す.
 
 ```
 > ldd ./ganrac-sage 
@@ -37,7 +46,35 @@ START!!!!
 
 バイナリを落としてきて、任意の場所に保存し、起動する。
 
+1. 事前に [OpenXM をインストール](https://github.com/hiwane/ganrac#install-ox-asir)する。
+2. `ganrac-linux-amd64-ox.tar.gz` をダウンロードし、任意の場所に伸長する。
+3. `ox-asir` を起動する。
+4. `ganrac-ox` を起動する。`ox-asir` のコントロールポートとデータポートを指定する必要がある。
 
+ここで、3. の手順が面倒である場合は、[README](https://github.com/hiwane/ganrac#install-ox-asir) に記載しているようにすれば良い。
+
+### ソースからインストールする場合
+
+1. [Go](https://go.dev/doc/install) (>= 1.18) をインストールする
+2. ソースコードをダウンロードする.
+    - それなりに安定版：https://github.com/hiwane/ganrac/releases から
+    - 最新版：https://github.com/hiwane/ganrac の緑色のボタン `<> Code ▼` から `git` を利用、または、 `.zip` ファイルを取得
+3. `go build` によりコンパイルする.
+
+```sh
+> # revision を埋め込む場合は事前に実行する. git が必要
+> export OPT="-ldflags  -X main.gitCommit=`git rev-list -1 HEAD`"
+```
+
+```sh
+> # SageMath 版
+> go build ${OPT} -o ./ganrac-sage cmd/ganrac-sage/sagemain.go
+```
+
+```sh
+> # OpenXM 版
+> go build ${OPT} -o ./ganrac-ox cmd/ganrac-ox/oxmain.go
+```
 
 ## コマンドライン
 
@@ -46,8 +83,8 @@ START!!!!
 ```
 -color              括弧などに色をつける
 -history filename   コマンドの実行履歴をファイルに保存する
--para    num        並行処理の TBC
--q                  静かなモード. 出力を抑える
+-para    num        並行処理の goroutine 数
+-q                  静かなモード. 起動時の出力を抑える
 -verbose level      
 -cad-verbose level                     
 
@@ -131,9 +168,26 @@ string = `"` { any } `"`
 - `xAA123`: 変数、英子文字で始まる英数字
 - `@@`, `@1`, `@2`, ...: 履歴
 
+### 履歴
+
+`@N` (`N` は正の整数）で、`N` 個前の評価結果を表す。
+`@@` は `@1` の別名である。
+
+
 ### ユーザ変数（プログラム変数）
 
-大文字英字ではじまる英数字はユーザ変数として扱う
+大文字英字ではじまる英数字はユーザ変数として扱う。
+ユーザ変数へは、`=` 演算子により代入できる。
+
+```ganrac
+» F = x^2-1:
+» F
+x^2-1
+» G = [x, y, 0, 1, 2]:
+» G[1];
+y
+```
+
 
 ### 変数（不定元）
 
@@ -288,6 +342,10 @@ NewQuantifier(false, []Level{3}, NewAtom(NewPolyCoef(3, NewPolyCoef(2, 0, 1), Ne
 (ex [3], (atom 1 ((poly 3 3 ((poly 2 2 (0 1 )) (poly 1 2 (0 1 )) (poly 0 2 (0 1 )) ))) ==))
 ```
 
+### quit()
+
+終了する.
+
 ### vars()
 
 上に書いた。
@@ -297,6 +355,8 @@ NewQuantifier(false, []Level{3}, NewAtom(NewPolyCoef(3, NewPolyCoef(2, 0, 1), Ne
 ### `panic` しました。
 
 バグです。再現手順を [issue](https://github.com/hiwane/ganrac/issues) に登録してください。
+- 入力した内容
+- GaNRAC の revision (起動時に表示されます)
 
 ### `cad()` が停止しないとき.
 
