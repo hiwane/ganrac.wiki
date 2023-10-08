@@ -39,7 +39,9 @@ https://github.com/hiwane/ganrac/releases
 > ./ganrac-sage
 GaNRAC [cas=SageMath, revision=3abbf53d0949def821ee4ad4ae22eeaa64fc2f45] see help();
 START!!!!
-»  
+» time(cad("adam3"));
+x-4>0
+time: 13.560 sec
 ```
 
 ただし、SageMath 版はコンパイル時にリンクした python のバージョン (v0.0.4 は python3.10) に依存するため、異なるバージョンの python を使用している場合にはエラーとなり起動しないと想像。その場合はソースからコンパイルする必要がある。
@@ -54,6 +56,25 @@ START!!!!
 4. `ganrac-ox` を起動する。`ox-asir` のコントロールポートとデータポートを指定する必要がある。
 
 ここで、3. の手順が面倒である場合は、[README](https://github.com/hiwane/ganrac#install-ox-asir) に記載しているようにすれば良い。
+
+```sh
+# 別の terminal で
+> while :; do ox -ox ox_asir -control 1234 -data 4321; done
+```
+
+```sh
+> ldd ./ganrac-ox
+        linux-vdso.so.1 (0x00007ffe5a1c3000)
+        libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fbf1fa00000)
+        /lib64/ld-linux-x86-64.so.2 (0x00007fbf1fc71000)
+> ./ganrac-ox -ox
+GaNRAC [cas=OX, revision=3abbf53d0949def821ee4ad4ae22eeaa64fc2f45] see help();
+connect OX!!!!
+START!!!!
+» time(cad("adam3"));
+x-4>0
+time: 14.117 sec
+```
 
 ### ソースからインストールする場合
 
@@ -352,9 +373,6 @@ c<=0 || 4*c-b^2<=0
 » qe(example("quad")[0]):  # 例を使う
 ```
 
-
-
-
 ### cad()
 
 CADの実行。第１引数は `qe()` と同じ。
@@ -375,6 +393,10 @@ false
 » cad(ex([y], all([x], x > y)));  # `z` を使用していない
 error: CAD: invalid variable order [0,1,1]
 ```
+
+### simpl()
+
+論理式の簡単化
 
 
 ### print()
