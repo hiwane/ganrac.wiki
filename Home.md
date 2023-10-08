@@ -97,6 +97,14 @@ START!!!!
 -ox-verbose          デバッグ用
 ```
 
+コマンド履歴や色付けをいつも使うなら、シェルの alias 機能を使用すると良い。
+
+```sh
+alias ganrac=$DOKOKA/ganrac-sage -color -history $HOME/.ganrac.history
+```
+
+#### `-conc` オプション
+
 `1` 以上の数を指定すると並行処理を行う. `1` を指定すると、並行処理によるオーバーヘッドが確認できる。`2` 以上を指定しましょう。
 
 ```sh
@@ -123,7 +131,7 @@ GaNRAC のプロンプトでは行編集が行える。
 | `Ctrl-D` | 現在の文字を削除する |
 | `Ctrl-P` | 直前のコマンドを表示する |
 
-より詳細な説明は、[chzyer/readline](https://github.com/chzyer/readline/blob/master/doc/shortcut.md)を参照されたい。
+より詳細な説明は、[chzyer/readline](https://github.com/chzyer/readline/blob/master/doc/shortcut.md) を参照されたい。
 
 ### 補完
 
@@ -236,6 +244,8 @@ ex([a], z+a*y+a^2*x==0 && x!=0)
 » vars(a,b,c):
 » F;  # $4, $5, $6 は名前が付けられていないので, $ 表示になる
 ex([a], $6+a*$5+a^2*$4==0 && $4!=0)
+» vars();  # 現在の別名列
+[a, b, c]
 ```
 
 ## 演算子
@@ -342,9 +352,30 @@ c<=0 || 4*c-b^2<=0
 » qe(example("quad")[0]):  # 例を使う
 ```
 
+
+
+
 ### cad()
 
-CADの実行. 変数順序が適切（自由変数→一番外側の限量子→・・・・→一番内側の限量子）に設定されていなければならない点に注意する。
+CADの実行。第１引数は `qe()` と同じ。
+
+変数順序が適切（自由変数→一番外側の限量子→・・・・→一番内側の限量子）に設定されていなければならない点に注意する。
+間に使用していない変数があってもエラーになる。
+
+```ganrac
+» vars(x,y,z);
+» cad(ex([x], all([y], x > y)));  # 後方に使用していない変数 `z` があるのは良い
+false
+» cad(ex([y], all([x], x > y)));  # `y` -> `x` でなければならない
+error: CAD: invalid variable order [0,1,1]
+» vars(y,x,z);
+» cad(ex([y], all([x], x > y)));
+false
+» vars(y,z,x);
+» cad(ex([y], all([x], x > y)));  # `z` を使用していない
+error: CAD: invalid variable order [0,1,1]
+```
+
 
 ### print()
 
@@ -366,6 +397,10 @@ NewQuantifier(false, []Level{3}, NewAtom(NewPolyCoef(3, NewPolyCoef(2, 0, 1), Ne
 » print(F, "dump");   # デバッグ用
 (ex [3], (atom 1 ((poly 3 3 ((poly 2 2 (0 1 )) (poly 1 2 (0 1 )) (poly 0 2 (0 1 )) ))) ==))
 ```
+
+### verbose()
+
+ログレベルを変更する。
 
 ### quit()
 
