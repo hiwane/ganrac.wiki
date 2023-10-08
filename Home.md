@@ -17,12 +17,12 @@ GaNRAC は外部数式処理システムに依存するため、その外部数�
 開発者は Ubuntu/CentOS で動作確認をしている。
 Windows では、SageMath や OpenXM が動作しない（はず）だが、Windows System for Linux (WSL) を用いれば動くかもしれない。
 
-https://github.com/hiwane/ganrac/releases
+https://github.com/hiwane/ganrac/releases ([トップ](https://github.com/hiwane/ganrac) の右側にリンク）
 
 ### SageMath 版バイナリの場合
 
 1. 事前に SageMath をインストールする。
-2. `ganrac-linux-amd64-sage.tar.gz` をダウンロードし、任意の場所に伸長する。
+2. [releases](https://github.com/hiwane/ganrac/releases) から `ganrac-linux-amd64-sage.tar.gz` をダウンロードし、任意の場所に伸長する。
 3. `ganrac-sage` を起動する。
 
 起動メッセージの revision は git の revision を表す.
@@ -51,14 +51,14 @@ time: 13.560 sec
 バイナリを落としてきて、任意の場所に保存し、起動する。
 
 1. 事前に [OpenXM をインストール](https://github.com/hiwane/ganrac#install-ox-asir)する。
-2. `ganrac-linux-amd64-ox.tar.gz` をダウンロードし、任意の場所に伸長する。
+2. [releases](https://github.com/hiwane/ganrac/releases) から `ganrac-linux-amd64-ox.tar.gz` をダウンロードし、任意の場所に伸長する。
 3. `ox-asir` を起動する。
 4. `ganrac-ox` を起動する。`ox-asir` のコントロールポートとデータポートを指定する必要がある。
 
 ここで、3. の手順が面倒である場合は、[README](https://github.com/hiwane/ganrac#install-ox-asir) に記載しているようにすれば良い。
 
 ```sh
-# 別の terminal で
+# 別の terminal で ox-asir を起動する
 > while :; do ox -ox ox_asir -control 1234 -data 4321; done
 ```
 
@@ -459,9 +459,12 @@ NewQuantifier(false, []Level{3}, NewAtom(NewPolyCoef(3, NewPolyCoef(2, 0, 1), Ne
 
 として、どこで停止しているか様子をみる。
 
-`cadproj()` で停止しているなら、CAD で扱える規模ではないので、諦めるしかない。
+`cadproj()` で停止しているなら、CAD で扱える規模ではないので、その入力は諦めるしかない。
 `cadlift()` で、
 - 持ち上げているセルの情報が流れているなら、セルの分割数が多くて終わっていないが順調に進んでいるので待つしかないでしょう。
 - どこかのセルで止まっているなら、そのセルの持ち上げで事故が起きている可能性があります。
 
+その入力は諦めた場合...
+- より簡単な定式化がないか。
+    -  冗長な制約条件がないか
 
