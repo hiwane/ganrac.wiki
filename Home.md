@@ -467,6 +467,16 @@ NewQuantifier(false, []Level{3}, NewAtom(NewPolyCoef(3, NewPolyCoef(2, 0, 1), Ne
 » verbose(2, 2):
 » C = cadinit(FOF):
 » cadproj(C):
+» print(C, "stat"):  # 射影因子の数を確認する
+    ...
+CAD proj. stat....
+===============================
+LV | # proj | deg | tdeg | npr
+ 3 |      2 |   4 |    0 |   0
+ 2 |      5 |   4 |    0 |   0
+ 1 |     11 |   8 |    0 |   2
+ 0 |     34 |   9 |    0 |   0
+    ...
 » cadlift(C):
 » cadsfc(C):
 ```
@@ -474,6 +484,9 @@ NewQuantifier(false, []Level{3}, NewAtom(NewPolyCoef(3, NewPolyCoef(2, 0, 1), Ne
 として、どこで停止しているか様子をみる。
 
 `cadproj()` で停止しているなら、CAD で扱える規模ではないので、その入力は諦めるしかない。
+
+射影因子の数が多すぎる場合は、持ち上げ段階で構築するセルの数が爆発するので解けません。～100 くらいまで
+
 `cadlift()` で、
 - 持ち上げているセルの情報が流れているなら、セルの分割数が多くて終わっていないが順調に進んでいるので待つしかないでしょう。
 - どこかのセルで止まっているなら、そのセルの持ち上げで事故が起きている可能性があります。
