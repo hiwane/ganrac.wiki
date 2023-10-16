@@ -6,7 +6,7 @@ GaNRAC は、数式処理演算の一部を外部の数式処理システムに�
 
 GaNRAC は、開発途上であるため、破壊的な仕様変更があるかもしれません。多分ありません。
 
-GaNRAC へのバグや要望は、[issue](https://github.com/hiwane/ganrac/issues) に報告をお願いします。特にバグ報告は喜びます。
+GaNRAC へのバグや要望は、[issue](https://github.com/hiwane/ganrac/issues) に報告をお願いします。特にバグ報告は喜びます。解けない問題もご連絡いただけるとなんとかするかもしれません。
 
 ## インストール方法
 
@@ -76,7 +76,7 @@ x-4>0
 time: 14.117 sec
 ```
 
-### ソースからインストールする場合
+### ソースからバイナリを作成する場合
 
 1. [Go](https://go.dev/doc/install) (>= 1.18) をインストールする
 2. ソースコードをダウンロードする.
@@ -98,6 +98,20 @@ time: 14.117 sec
 > # OpenXM 版
 > go build ${OPT} -o ./ganrac-ox cmd/ganrac-ox/oxmain.go
 ```
+
+### ソースから実行する場合
+
+```sh
+> # SageMath 版
+> go run cmd/ganrac-sage/sagemain.go -history boo ... 
+```
+
+```sh
+> # OpenXM  版
+> go run cmd/ganrac-ox/oxmain.go -history boo ... 
+```
+
+
 
 ## コマンドライン
 
@@ -126,7 +140,7 @@ alias ganrac=$DOKOKA/ganrac-sage -color -history $HOME/.ganrac.history
 
 #### `-conc` オプション
 
-`1` 以上の数を指定すると並行処理を行う. `1` を指定すると、並行処理によるオーバーヘッドが確認できる。`2` 以上を指定しましょう。
+`1` 以上の数を指定すると並行処理を行う. `1` を指定すると、並行処理によるオーバーヘッドが確認できる。`2` 以上を指定しないと高速化に対して意味がない。
 
 ```sh
 > go run cmd/ganrac-sage/sagemain.go
@@ -430,7 +444,7 @@ NewQuantifier(false, []Level{3}, NewAtom(NewPolyCoef(3, NewPolyCoef(2, 0, 1), Ne
 
 ### vars()
 
-上に書いた。
+[上](#変数（不定元）)に書いた。
 
 ## Tips
 
