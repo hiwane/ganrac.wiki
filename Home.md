@@ -99,6 +99,9 @@ time: 14.117 sec
 > go build ${OPT} -o ./ganrac-ox cmd/ganrac-ox/oxmain.go
 ```
 
+`go install` を使用する方法もある。
+https://github.com/hiwane/ganrac#compiling-from-source-code
+
 ### ソースから実行する場合
 
 ```sh
@@ -112,7 +115,6 @@ time: 14.117 sec
 ```
 
 
-
 ## コマンドライン
 
 ### Usage
@@ -122,8 +124,8 @@ time: 14.117 sec
 -history filename   コマンドの実行履歴をファイルに保存する。複数の GaNRAC を起動すると後者の履歴を保存
 -conc    num        並行処理の goroutine 数 (デフォルトは 0 = goroutine を使わない)
 -q                  静かなモード. 起動時の出力を抑止
--verbose level      
--cad-verbose level                     
+-verbose level      実行ログを出力する      1. 最小限, 2. QEアルゴの入出力まで, 3. より詳細
+-cad-verbose level  CADの実行ログを出力する 1. 最小限, 2. どのセルを持ち上げているかまで, 3. より詳細                  
 
 # 以下, ox 用
 -ox
@@ -530,9 +532,9 @@ LV | # proj | deg | tdeg | npr
 
 `cadlift()` で、
 - 持ち上げているセルの情報が流れているなら、セルの分割数が多くて終わっていないが順調に進んでいるので待つしかないでしょう。
-- どこかのセルで止まっているなら、そのセルの持ち上げで事故が起きている可能性があります。
+- どこかのセルで止まっているなら、そのセルの持ち上げで事故が起きている可能性があります。issue で教えてください.
 
 その入力は諦めた場合...
-- より簡単な定式化がないか。
-    -  冗長な制約条件がないか
+- より簡単な定式化がないか。冗長な制約条件がないか
+- パラメータを固定できないか
 
