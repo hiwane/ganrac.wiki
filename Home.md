@@ -350,8 +350,8 @@ ex([a], $6+a*$5+a^2*$4==0 && $4!=0)
 ### help()
 
 ```ganrac
-» help():
-» help(qe):
+» help():  # 一覧表示
+» help("qe"):  # qe に関するヘルプを表示
 ```
 
 ### example()
