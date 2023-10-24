@@ -1,4 +1,4 @@
-GaNRAC は、実閉体上の限量子消去 (Quantifier Elimination) の実装です。
+GaNRAC は、実数体上の限量子消去 (Quantifier Elimination) の実装です。
 
 GaNRAC は、[Go言語](https://go.dev/)で記述されています。
 
