@@ -1,6 +1,8 @@
+# GaNRAC とは
+
 GaNRAC は、実数体上の限量子消去 (real Quantifier Elimination) の実装です。
 
-GaNRAC は、[Go言語](https://go.dev/)で記述されています。
+GaNRAC は、[Go言語](https://go.dev/)で記述した、[OSS (MIT ライセンス)](https://github.com/hiwane/ganrac/blob/main/LICENSE) です。
 
 GaNRAC は、数式処理演算の一部を外部の数式処理システムに任せています。
 
