@@ -83,13 +83,15 @@ time: 14.117 sec
 1. [Go](https://go.dev/doc/install) (>= 1.18) をインストールする
 2. ソースコードをダウンロードする.
     - それなりに安定版：https://github.com/hiwane/ganrac/releases から
-    - 最新版：https://github.com/hiwane/ganrac の緑色のボタン `<> Code ▼` から `git` を利用、または、 `.zip` ファイルを取得
-3. `go build` によりコンパイルする.
-
+    - 最新版：https://github.com/hiwane/ganrac の緑色のボタン `<> Code ▼` から `git` を利用(下記参照)、または、 `.zip` ファイルを取得
 ```sh
-> # revision を埋め込む場合は事前に実行する. git が必要
+> # git で clone する
+> git clone git@github.com:hiwane/ganrac.git
+> # revision を埋め込む場合は事前に実行する. 
 > export OPT="-ldflags  -X main.gitCommit=`git rev-list -1 HEAD`"
 ```
+3. `go build` によりコンパイルする.
+
 
 ```sh
 > # SageMath 版
