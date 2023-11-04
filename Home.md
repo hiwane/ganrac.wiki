@@ -21,6 +21,12 @@ Windows では、SageMath や OpenXM が動作しない（はず）だが、Wind
 
 https://github.com/hiwane/ganrac/releases ([トップ](https://github.com/hiwane/ganrac) の右側にリンク）
 
+
+- バイナリをダウンロードする (Go は不要)
+- ソースをコンパイルする (Go が必要)
+- ソースから実行する (Go が必要)
+
+
 ### SageMath 版バイナリの場合
 
 1. 事前に SageMath をインストールする。
@@ -383,6 +389,7 @@ time: 0.278 sec
 ### qe()
 
 QE の実行. 第１引数に一階述語論理式を与える。第２引数に辞書形式で使用する/しないアルゴリズムを指定できる。
+QE アルゴリズムについては, [qe.md](https://github.com/hiwane/ganrac/blob/main/doc/qe.md) を参照。
 
 ```ganrac
 » qe(ex([x], x^2+b*x+c == 0));
@@ -399,6 +406,9 @@ CADの実行。第１引数は `qe()` と同じ。
 
 変数順序が適切（自由変数→一番外側の限量子→・・・・→一番内側の限量子）に設定されていなければならない点に注意する。
 間に使用していない変数があってもエラーになる。
+
+CAD アルゴリズムについては, [cad.md](https://github.com/hiwane/ganrac/blob/main/doc/cad.md) を参照。
+
 
 ```ganrac
 » vars(x,y,z);
@@ -542,4 +552,9 @@ LV | # proj | deg | tdeg | npr
 - より簡単な定式化がないか。冗長な制約条件がないか
 - パラメータを固定できないか
 - special QE を適用できる形にならないか
+
+CAD のアルゴリズムを考えると、
+- `cad(ex([x], a*x^2+b*x+c == 0))` より, `cad(ex([x], a*x^2+b*x+c == 0 && a != 0))` のほうが高速.
+- `cad(ex([x], a*x^2+b*x+c == 0 && a > 1))` より, `cad(ex([x], a*x^2+b*x+c == 0 && a > 0)) && a > 1` のほうが高速.
+
 
