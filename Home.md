@@ -554,7 +554,7 @@ LV | # proj | deg | tdeg | npr
 - special QE を適用できる形にならないか
 
 CAD のアルゴリズムを考えると、
-- `cad(ex([x], a*x^2+b*x+c == 0))` より, `cad(ex([x], a*x^2+b*x+c == 0 && a != 0))` のほうが高速.
+- `cad(ex([x], a*x^2+b*x+c == 0)) && a != 0` より, `cad(ex([x], a*x^2+b*x+c == 0 && a != 0))` のほうが高速.
 - `cad(ex([x], a*x^2+b*x+c == 0 && a > 1))` より, `cad(ex([x], a*x^2+b*x+c == 0 && a > 0)) && a > 1` のほうが高速.
 
 
