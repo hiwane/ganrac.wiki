@@ -130,7 +130,7 @@ https://github.com/hiwane/ganrac#compiling-from-source-code
 ### Usage
 
 ```
--color              括弧などに色をつける
+-color              {never|auto|always} 括弧などに色をつける
 -history filename   コマンドの実行履歴をファイルに保存する。複数の GaNRAC を起動すると後者の履歴を保存
 -conc    num        並行処理の goroutine 数 (デフォルトは 0 = goroutine を使わない)
 -q                  静かなモード. 起動時の出力を抑止
@@ -144,10 +144,10 @@ https://github.com/hiwane/ganrac#compiling-from-source-code
 -ox-verbose          デバッグ用
 ```
 
-コマンド履歴や色付けをいつも使うなら、シェルの alias 機能を使用すると良い。
+コマンド履歴や色付けを利用するなら、シェルの alias 機能を使用すると良い。
 
 ```sh
-alias ganrac=$DOKOKA/ganrac-sage -color -history $HOME/.ganrac.history
+alias ganrac=$DOKOKA/ganrac-sage -color=auto -history $HOME/.ganrac.history
 ```
 
 #### `-conc` オプション
