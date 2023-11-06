@@ -10,6 +10,11 @@ GaNRAC は、開発途上であるため、破壊的な仕様変更があるか�
 
 GaNRAC へのバグや要望は、[issue](https://github.com/hiwane/ganrac/issues) に報告をお願いします。特にバグ報告は喜びます。解けない問題もご連絡いただけるとなんとかするかもしれません。例題の登録も喜びます。
 
+## 表記
+
+- `>` はシェルのプロンプトを表す。
+- `»` は GaNRAC のプロンプトを表す。
+
 ## インストール方法
 
 GaNRAC は単一のバイナリファイルからなるが、数式処理演算を外部に投げるため、それらのインストールが必要となる。
@@ -130,7 +135,7 @@ https://github.com/hiwane/ganrac#compiling-from-source-code
 ### Usage
 
 ```
--color              {never|auto|always} 括弧などに色をつける
+-color=WHEN         {never|auto|always} 括弧などに色をつける
 -history filename   コマンドの実行履歴をファイルに保存する。複数の GaNRAC を起動すると後者の履歴を保存
 -conc    num        並行処理の goroutine 数 (デフォルトは 0 = goroutine を使わない)
 -q                  静かなモード. 起動時の出力を抑止
@@ -147,24 +152,50 @@ https://github.com/hiwane/ganrac#compiling-from-source-code
 コマンド履歴や色付けを利用するなら、シェルの alias 機能を使用すると良い。
 
 ```sh
-alias ganrac=$DOKOKA/ganrac-sage -color=auto -history $HOME/.ganrac.history
+alias ganrac=$DOKOKA/ganrac-sage -color=auto -history $HOME/.ganrac.history -conc=4
 ```
+
+以下、GaNRAC は alias により `ganrac` で実行できる状態とする.
 
 #### `-conc` オプション
 
 `1` 以上の数を指定すると並行処理を行う. `1` を指定すると、並行処理によるオーバーヘッドが確認できる。`2` 以上を指定しないと高速化に対して意味がない。
 
 ```sh
-> go run cmd/ganrac-sage/sagemain.go
+> ganrac
 GaNRAC [cas=SageMath] see help();
 » time(cad("adam3"));
 x-4>0
 » time: 13.397 sec
 
-> go run cmd/ganrac-sage/sagemain.go -conc 5                                                                                                                       
+> ganrac -conc 5                                                                                                                       
 GaNRAC [cas=SageMath] see help();
 » time(cad("adam3"));
 time: 9.971 sec
+```
+
+#### `-history` オプション
+
+実行履歴をファイルに保存する。GaNRAC 再起動後に前回のコマンドを再利用したい場合に利用する。
+履歴の使用は `-history` オプションがなくても良い
+
+```sh
+> ganrac
+» 1+2;
+3
+» 1+2;  # 何も入力していない状態で Ctrl-p をすると、前回実行したコマンドが表示される
+» quit();  # GaNRAC を停止
+> ganrac
+» # ここで Ctrl-p をしても何もでない
+```
+
+```sh
+> ganrac --history /tmp/boo
+» 1+2;
+3
+» quit();  # GaNRAC を停止
+> ganrac
+» 1+2;  # 何も入力していない状態で Ctrl-p をすると、前回実行したコマンドが表示される
 ```
 
 ### ラインエディタ
