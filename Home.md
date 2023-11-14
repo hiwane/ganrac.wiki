@@ -57,7 +57,7 @@ x-4>0
 time: 13.560 sec
 ```
 
-ただし、SageMath 版はコンパイル時にリンクした python のバージョン (v0.0.4 は python3.10) に依存するため、異なるバージョンの python を使用している場合にはエラーとなり起動しないと想像。その場合はソースからコンパイルする必要がある。
+ただし、SageMath 版はコンパイル時にリンクした python のバージョン (v0.0.5 は python3.10) に依存するため、異なるバージョンの python を使用している場合にはエラーとなり起動しないと想像。その場合はソースからコンパイルする必要がある。
 
 ### OpenXM 版バイナリの場合
 
@@ -155,7 +155,7 @@ https://github.com/hiwane/ganrac#compiling-from-source-code
 alias ganrac=$DOKOKA/ganrac-sage -color=auto -history $HOME/.ganrac.history -conc=4
 ```
 
-以下、GaNRAC は alias により `ganrac` で実行できる状態とする.
+以下、GaNRAC は alias により `ganrac` で実行できる状態とする。
 
 #### `-conc` オプション
 
@@ -195,7 +195,8 @@ time: 9.971 sec
 3
 » quit();  # GaNRAC を停止
 > ganrac
-» 1+2;  # 何も入力していない状態で Ctrl-p をすると、前回実行したコマンドが表示される
+» quit();  # 何も入力していない状態で Ctrl-p をすると、前回実行したコマンドが表示される
+           # もういちど Ctrp-p をすると `1+2;` が表示される 
 ```
 
 ### ラインエディタ
@@ -247,7 +248,7 @@ x^2+2*x+1
 ```
 
 
-### 字句
+### 字句 (TBC)
 
 ```EBNF
 any    = /* 改行と " を除いた任意の文字 */
@@ -455,6 +456,23 @@ false
 error: CAD: invalid variable order [0,1,1]
 ```
 
+他に、CAD を各段階毎に実行する手段として、 `cadinit()`, `cadproj()`, `cadlift()`, `cadsfc()` がある。
+それぞれ、初期化、射影段階、持ち上げ段階、式構築段階を実行する。
+
+```ganrac
+» C = cadinit(ex([x], x^2+b*x+c == 0));
+» error: CAD: invalid variable order [1,0]
+» vars(b,c,x);
+0
+» C = cadinit(ex([x], x^2+b*x+c == 0));
+CAD[x^2+b*x+c==0]
+» cadproj(C);
+[[], [4*c-b^2], [x^2+b*x+c]]
+» cadlift(C);
+CAD[x^2+b*x+c==0]
+» cadsfc(C);
+4*c-b^2<=0
+```
 
 #### ls オプション
 
