@@ -89,6 +89,29 @@ x-4>0
 time: 14.117 sec
 ```
 
+ox-asir が起動していない場合、エラーとなり、起動できません。
+
+```sh
+> ./ganrac-ox -ox
+GaNRAC [cas=OX] see help();
+connecting OX!!!!
+connect control [localhost:1234] failed: dial tcp 127.0.0.1:1234: connect: connection refused
+exit status 1
+```
+
+`-ox` オプションを指定しない場合、OXサーバには接続しません。この場合、実行可能なコマンドが制限されます。
+
+```sh
+> ./ganrac-ox
+GaNRAC [cas=OX] see help();
+» (x+3)^2;
+x^2+6*x+9
+» qe("quad");
+error: required OX server: function qe()
+» cad("quad");
+error: required OX server: function cad()
+```
+
 ### ソースからバイナリを作成する場合
 
 1. [Go](https://go.dev/doc/install) (>= 1.18) をインストールする
