@@ -514,6 +514,37 @@ LV |    cell |    true |   false |    lift |   rlift
   ・・・
 ```
 
+#### well-oriented on McCallum projection operator
+
+McCallum projection operator を使用する場合、well-oriented という条件を満たさない場合、エラーになります。
+この条件を満たすかどうかは、入力からはわかりません。
+エラーになった場合は、Hong projection operator を利用する、変数順序を変えるなどしてください。
+
+Hong projection operator を使う場合
+
+```ganrac
+» cad("wo3");
+error: NOT well-oriented: [1 1]
+» cad("wo3", {proj: "h"}); # Hong projection operator を使う
+x<0 || (4*x*z^3-y^2*z^2-18*x*y*z+4*y^3+27*x^2<0 && z<=0) || (4*x*z^3-y^2*z^2-18*x*y*z+4*y^3+27*x^2<0 && y<=0) || (z<0 && y^3+216*x^2==0)
+```  
+
+変数順序を変える場合
+
+```ganrac
+» F = ex([w], w>=0 && w^3+z*w^2+y*w+x<0):
+» cad(F);
+error: NOT well-oriented: [1 1]
+» vars(z,y,x,w):
+» F;
+ex([w], w>=0 && w^3+x*w^2+y*w+z<0)
+» cad(F);  # これでは表示が変わっているだけで、内部の変数順序が変わっていない
+error: NOT well-oriented: [1 1]
+» F = ex([w], w>=0 && w^3+z*w^2+y*w+x<0):  # 再定義すると内部の変数順序が変わる
+» cad(F);  # 変数順序が変わったことで、well-oriented の条件を満足した
+x<0 || (z<=0 && x==0 && 4*y-z^2<0) || (z<=0 && 27*x^2+(-18*z*y+4*z^3)*x+4*y^3-z^2*y^2<0) || (y<=0 && 27*x^2+(-18*z*y+4*z^3)*x+4*y^3-z^2*y^2<0)
+```
+
 ### simpl()
 
 論理式の簡単化
