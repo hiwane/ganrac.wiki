@@ -444,6 +444,7 @@ time: 0.278 sec
 
 QE の実行. 第１引数に一階述語論理式を与える。第２引数に辞書形式で使用する/しないアルゴリズムを指定できる。
 QE アルゴリズムについては, [qe.md](https://github.com/hiwane/ganrac/blob/main/doc/qe.md) を参照。
+使用可能なオプションについては、`help("qe")` で確認されたい。
 
 ```ganrac
 » qe(ex([x], x^2+b*x+c == 0));
@@ -462,6 +463,7 @@ CADの実行。第１引数は `qe()` と同じ。
 間に使用していない変数があってもエラーになる。
 
 CAD アルゴリズムについては, [cad.md](https://github.com/hiwane/ganrac/blob/main/doc/cad.md) を参照。
+使用可能なオプションについては、`help("cad")` で確認されたい。
 
 
 ```ganrac
@@ -672,8 +674,12 @@ LV | # proj | deg | tdeg | npr
 CAD のアルゴリズムを考えると、
 - `cad(ex([x], a*x^2+b*x+c == 0)) && a != 0` より, `cad(ex([x], a*x^2+b*x+c == 0 && a != 0))` のほうが高速.
 - `cad(ex([x], a*x^2+b*x+c == 0 && a > 1))` より, `cad(ex([x], a*x^2+b*x+c == 0 && a > 0)) && a > 1` のほうが高速.
+違いは、射影因子の数と持ち上げるセルの数。
+
 
 ### 論理式を TeX 形式で出力したい.
+
+実験していた時と TeX 化するときの変数名を変更したいときに `vars()` が便利.
 
 ```ganrac
 » F = example("adam1")[0];
