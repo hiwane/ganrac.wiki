@@ -121,14 +121,18 @@ error: required OX server: function cad()
 ```sh
 > # git で clone する
 > git clone git@github.com:hiwane/ganrac.git
-> # revision を埋め込む場合は事前に実行する. 
+> # revision を埋め込む場合は事前に実行する
 > export OPT="-ldflags  -X main.gitCommit=`git rev-list -1 HEAD`"
 ```
-3. `go build` によりコンパイルする.
+3. 展開したディレクトリに `cd` した後、`go build` によりコンパイルする
 
 
 ```sh
 > # SageMath 版
+> # Python.h のある場所を設定する (環境依存)
+> export CGO_CFLAGS=-I/usr/include/python3.8/
+> # libpython*.so のある場所を設定する (環境依存)
+> export CGO_LDFLAGS="-L/usr/lib/x86_64-linux-gnu/ -lpython3.8"
 > go build ${OPT} -o ./ganrac-sage cmd/ganrac-sage/sagemain.go
 ```
 
@@ -144,6 +148,7 @@ https://github.com/hiwane/ganrac#compiling-from-source-code
 
 ```sh
 > # SageMath 版
+> # 環境変数 CGO_CFLAGS, CGO_LDFLAGS の設定が必要. 前節を参照
 > go run cmd/ganrac-sage/sagemain.go -history boo ... 
 ```
 
